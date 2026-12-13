@@ -2,6 +2,12 @@
 
 All notable changes to `frihet-omarchy` are documented in this file.
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+- Qualify the panel's palette fallbacks with the Omarchy Commons namespace to avoid the QtQuick Color singleton introduced in Qt 6.12.
+- Guard all shipped QML files against unqualified Color references and check both host-bar overrides and palette fallbacks in the regression suite.
+
 ## [1.1.0] - 2026-11-22
 
 ### Changed

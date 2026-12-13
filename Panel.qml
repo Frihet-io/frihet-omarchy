@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -20,9 +21,9 @@ Panel {
   readonly property string hostError: hostWidget ? String(hostWidget.lastError || "") : ""
   readonly property bool refreshing: hostWidget ? hostWidget.refreshing === true : false
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color contentDim: Qt.darker(contentForeground, 1.45)
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   function refresh() {

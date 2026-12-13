@@ -76,6 +76,10 @@ What is removed vs kept:
 - Deleted by Omarchy: `~/.config/omarchy/plugins/io.frihet.erp` and its bar placement entry.
 - Kept (user-created): `~/.config/frihet/env` is not deleted automatically so other Frihet CLI/MCP tools keep working. Delete `~/.config/frihet/env` manually if you no longer need the stored API key.
 
+## Theme compatibility
+
+Version 1.1.1 explicitly resolves the panel's fallback palette from Omarchy's `qs.Commons` module. This avoids the name collision with the `Color` singleton added by Qt Quick 6.12. The regression suite checks the fallback and preserves the active bar's own colors when supplied.
+
 ## Verification
 
 ```bash

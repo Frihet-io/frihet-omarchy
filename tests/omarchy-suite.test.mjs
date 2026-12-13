@@ -145,6 +145,26 @@ test("1. Omarchy Quattro manifest, QML security gates, no StdioCollector/sh -c, 
   }
 });
 
+test("Theme fallbacks remain explicit when QtQuick also exports Color", () => {
+  for (const qmlFile of walkFiles(REPO_ROOT).filter((file) => file.endsWith(".qml"))) {
+    const source = fs.readFileSync(qmlFile, "utf8");
+    assert.doesNotMatch(source, /(?<![\w.])Color\s*\./, `${path.basename(qmlFile)} must qualify the theme singleton`);
+  }
+
+  const panelSource = fs.readFileSync(path.join(REPO_ROOT, "Panel.qml"), "utf8");
+  assert.match(panelSource, /^import qs\.Commons as Commons$/m);
+  const theme = { foreground: "#cacccc", urgent: "#a55555" };
+  const qtQuickColor = new Proxy({}, { get() { throw new Error("Wrong Color singleton"); } });
+  for (const [property, token] of [["contentForeground", "foreground"], ["urgent", "urgent"]]) {
+    const expression = panelSource.match(new RegExp(`readonly property color ${property}: ([^\n]+)`))?.[1];
+    assert.ok(expression, `Missing ${property} binding`);
+    for (const bar of [null, { foreground: "#101010", urgent: "#ff3300" }]) {
+      const actual = vm.runInNewContext(`(${expression})`, { bar, Commons: { Color: theme }, Color: qtQuickColor });
+      assert.equal(actual, bar ? bar[token] : theme[token]);
+    }
+  }
+});
+
 test("2. Model.js safety (< > & bidi strip), null-prototype currency map, and fail-closed invariants", () => {
   const dirty = "<script>alert(1)&x</script><img src=x>\x00\u202E  Hello & World \n";
   const cleaned = Model.clean(dirty, 40);
